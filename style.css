@@ -1,0 +1,306 @@
+/* ==========================================================================
+   Variables de Paleta Cyberpunk / Retro Arcade
+   ========================================================================== */
+:root {
+    --bg-dark: #0a0b10;
+    --card-bg: #12131c;
+    --neon-blue: #00f0ff;
+    --neon-purple: #7000ff;
+    --neon-pink: #ff007f;
+    --text-primary: #ffffff;
+    --text-muted: #8a9fc2;
+    --border-color: #2d334d;
+}
+
+/* Restablecimiento general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Contenedor Principal */
+.arcade-container {
+    width: 100%;
+    max-width: 900px;
+    background: var(--card-bg);
+    border: 3px solid var(--border-color);
+    box-shadow: 0 0 20px rgba(112, 0, 255, 0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 25px;
+}
+
+/* Encabezado */
+.arcade-header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px dashed var(--border-color);
+}
+
+.neon-text {
+    color: var(--neon-blue);
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Navegación */
+.arcade-nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 2px solid var(--border-color);
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    color: var(--neon-blue);
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+.nav-btn.active {
+    background: var(--neon-purple);
+    color: var(--text-primary);
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 15px rgba(112, 0, 255, 0.5);
+}
+
+/* Estructura de Vistas */
+.view-section {
+    display: none !important;
+}
+
+.view-section.active {
+    display: block !important;
+}
+
+/* Tarjetas */
+.arcade-card {
+    background: #171824;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    padding: 25px;
+}
+
+/* Quiz UI */
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.badge {
+    background: var(--neon-purple);
+    color: var(--text-primary);
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+.progress-container {
+    flex-grow: 1;
+    max-width: 250px;
+    height: 10px;
+    background: #0f1017;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--neon-blue);
+    box-shadow: 0 0 8px var(--neon-blue);
+    transition: width 0.3s ease;
+}
+
+.question-text {
+    font-size: 1.25rem;
+    margin-bottom: 25px;
+    line-height: 1.4;
+    color: #e2e8f0;
+}
+
+.options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.option-btn {
+    background: #1e2030;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 0.95rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.option-btn:hover {
+    border-color: var(--neon-blue);
+    background: #25283b;
+    padding-left: 25px;
+}
+
+.option-btn.selected {
+    border-color: var(--neon-pink);
+    color: var(--neon-pink);
+    background: #2b1b2d;
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+}
+
+.quiz-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Botón de Control */
+.control-btn {
+    background: var(--neon-blue);
+    color: #000000;
+    border: none;
+    padding: 12px 25px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.control-btn:hover:not(:disabled) {
+    background: var(--text-primary);
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+.control-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Juegos UI */
+.game-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-info {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.game-info h2 {
+    font-size: 1.1rem;
+    color: var(--neon-blue);
+}
+
+.score-container {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.score-val {
+    color: var(--neon-pink);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.canvas-wrapper {
+    background: #000000;
+    border: 3px solid var(--border-color);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+canvas {
+    display: block;
+}
+
+/* ==========================================================================
+   Clases de Validación Dinámica para JS
+   ========================================================================== */
+.option-btn.correct {
+    background: linear-gradient(135deg, #062f22, #022c1e) !important;
+    border-color: #10b981 !important;
+    color: #34d399 !important;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+    font-weight: 600;
+}
+
+.option-btn.wrong {
+    background: linear-gradient(135deg, #3b141a, #2d0d13) !important;
+    border-color: #ef4444 !important;
+    color: #f87171 !important;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+    font-weight: 600;
+}
+
+.option-btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+    border-color: #2d334d !important;
+}
+
+.score-badge {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid var(--neon-blue);
+    color: var(--neon-blue);
+    border-radius: 4px;
+    background: rgba(0, 240, 255, 0.05);
+}

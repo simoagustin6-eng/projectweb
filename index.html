@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science Arcade Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="arcade-container">
+        <!-- Encabezado / Header -->
+        <header class="arcade-header">
+            <h1 class="neon-text">DATA SCIENCE ARCADE HUB</h1>
+            <p class="subtitle">Sube de nivel tus conocimientos de IA y Algoritmos</p>
+        </header>
+
+        <!-- Navegación lateral o superior -->
+        <nav class="arcade-nav">
+            <button class="nav-btn active" data-target="quiz-view">Quiz de Datos</button>
+            <button class="nav-btn" data-target="snake-view">Algoritmo Snake</button>
+            <button class="nav-btn" data-target="pacman-view">Limpiador Pacman</button>
+        </nav>
+
+        <main class="arcade-screen">
+            <!-- VISTA 1: QUIZ -->
+            <section id="quiz-view" class="view-section active">
+                <div class="arcade-card" id="quiz">
+                    <div class="quiz-header">
+                        <span id="question-number" class="badge">PREGUNTA 1 DE 10</span>
+                        <div class="progress-container">
+                            <div id="progress" class="progress-bar"></div>
+                        </div>
+                    </div>
+                    <h2 id="question" class="question-text">Cargando base de datos desde el servidor...</h2>
+                    <div class="options-grid">
+                        <button class="option-btn" id="optA">Opción A</button>
+                        <button class="option-btn" id="optB">Opción B</button>
+                        <button class="option-btn" id="optC">Opción C</button>
+                        <button class="option-btn" id="optD">Opción D</button>
+                    </div>
+                    <div class="quiz-footer">
+                        <button id="next-btn" class="control-btn" disabled>Siguiente Registro</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISTA 2: SNAKE -->
+            <section id="snake-view" class="view-section">
+                <div class="arcade-card game-card">
+                    <div class="game-info">
+                        <h2>SNAKE: Estructura de Datos Dinámica</h2>
+                        <div class="score-container">
+                            <span>Registros Procesados:</span>
+                            <span id="snake-score" class="score-val">0</span>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="snakeCanvas" width="400" height="400"></canvas>
+                    </div>
+                    <button id="start-snake-btn" class="control-btn">Compilar e Iniciar Snake</button>
+                </div>
+            </section>
+
+            <!-- VISTA 3: PACMAN -->
+            <section id="pacman-view" class="view-section">
+                <div class="arcade-card game-card">
+                    <div class="game-info">
+                        <h2>PACMAN: Purificador de Datos</h2>
+                        <div class="score-container">
+                            <span>Bytes Limpiados:</span>
+                            <span id="pacman-score" class="score-val">0</span>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="pacmanCanvas" width="440" height="440"></canvas>
+                    </div>
+                    <button id="start-pacman-btn" class="control-btn">Depurar Dataset (Iniciar Pacman)</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Cliente oficial de Supabase para JavaScript (SDK v2) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Tu lógica unificada -->
+    <script src="script.js"></script>
+</body>
+</html>
