@@ -4,19 +4,18 @@
 const SUPABASE_URL = "https://ahkomkverolyhmzyvhgq.supabase.co"; 
 const SUPABASE_ANON_KEY = "sb_publishable_tzTqs0uY6GRRvErA67p87Q_mxWJljKo";
 
-// Inicializamos el cliente de Supabase
-const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Usamos supabaseClient para evitar el conflicto de nombres con la librería
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // ==========================================
 // FUNCIÓN PARA GUARDAR PUNTAJES EN LA NUBE
 // ==========================================
 async function saveScoreToSupabase(username, score, gameType) {
-    // Si el usuario cancela o deja vacío el prompt
     if (!username || username.trim() === "") {
         username = "Anónimo";
     }
 
-    const { data, error } = await supabase
+    const { data, error } = await supabaseClient
         .from('scores')
         .insert([
             { username: username.trim(), score: parseInt(score), game_type: gameType }
@@ -237,7 +236,7 @@ nextBtn.addEventListener('click', () => {
                 </div>
             `;
             
-            // INTRODUCIDO: Enviar puntaje a Supabase al finalizar
+            // Enviar puntaje a Supabase al finalizar el cuestionario
             setTimeout(() => {
                 const username = prompt("¡Felicidades! Completaste el cuestionario de IA. Ingresa tu nombre para guardar tu récord:") || "Anónimo";
                 saveScoreToSupabase(username, score, "quiz");
@@ -293,7 +292,7 @@ function updateSnake() {
         clearInterval(snakeInterval);
         alert(`Fin del juego. Puntuación final: ${snakeScore}`);
         
-        // INTRODUCIDO: Guardar puntaje de Snake en Supabase
+        // Guardar puntaje de Snake en Supabase
         const username = prompt("¡Game Over en Snake! Ingresa tu nombre para registrar tu récord:") || "Anónimo";
         saveScoreToSupabase(username, snakeScore, "snake");
         return;
@@ -409,7 +408,7 @@ function gameLoopPacman(timestamp) {
         cancelAnimationFrame(pacmanAnimationId);
         alert("¡Game Over! El Bug te ha alcanzado.");
         
-        // INTRODUCIDO: Guardar puntaje de Pacman en Supabase
+        // Guardar puntaje de Pacman en Supabase
         const username = prompt("¡Fin de la partida en Pacman! Ingresa tu nombre:") || "Anónimo";
         saveScoreToSupabase(username, pacmanScore, "pacman");
         return;
@@ -419,7 +418,7 @@ function gameLoopPacman(timestamp) {
         cancelAnimationFrame(pacmanAnimationId);
         alert("¡Felicidades! Set de datos purificado al 100%.");
         
-        // INTRODUCIDO: Guardar victoria de Pacman en Supabase
+        // Guardar victoria de Pacman en Supabase
         const username = prompt("¡Excelente puntaje perfecto en Pacman! Registra tu nombre:") || "Anónimo";
         saveScoreToSupabase(username, pacmanScore, "pacman");
         return;
@@ -501,6 +500,7 @@ function moveEntityTowardTarget(entity) {
     }
 }
 
+// Dibujar pantalla del juego
 function drawScene() {
     if (!pacman) return;
     ctxPacman.clearRect(0, 0, pacmanCanvas.width, pacmanCanvas.height);
